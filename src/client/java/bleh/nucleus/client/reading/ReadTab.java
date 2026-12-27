@@ -16,7 +16,6 @@ public class ReadTab {
     ));
 
     public static void setMockCrystal(String name, int status) {
-        // Match case-insensitively so "jade" and "Jade" both work
         for (String key : MOCK_CRYSTALS.keySet()) {
             if (key.equalsIgnoreCase(name)) {
                 MOCK_CRYSTALS.put(key, status);
@@ -48,7 +47,6 @@ public class ReadTab {
             );
         }
 
-        // ... your existing real tab-reading code ...
         return List.of();
     }
 
