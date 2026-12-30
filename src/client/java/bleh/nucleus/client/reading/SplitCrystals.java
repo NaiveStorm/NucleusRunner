@@ -5,6 +5,9 @@ import bleh.nucleus.client.NucleusRunnerClient;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.network.chat.Component;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class SplitCrystals {
     private SplitCrystals(){}
@@ -17,6 +20,29 @@ public class SplitCrystals {
     private static String amberSplit = "";
     private static String amethystSplit = "";
 
+
+    private static final List<String> SPLIT_ORDER = new ArrayList<>();
+
+    public static void recordSplit(String crystalName){
+        if (!SPLIT_ORDER.contains(crystalName)){
+            SPLIT_ORDER.add(crystalName);
+        }
+    }
+
+    public static int getSplitIndex(String crystalName){
+        int index = SPLIT_ORDER.indexOf(crystalName);
+        return index == -1 ? Integer.MAX_VALUE : index;
+    }
+
+    public static void reset() {
+        previousMessage = "";
+        SPLIT_ORDER.clear();
+        sapphireSplit = "";
+        jadeSplit = "";
+        topazSplit = "";
+        amberSplit = "";
+        amethystSplit = "";
+    }
 
     public static void register(){
 
@@ -34,28 +60,28 @@ public class SplitCrystals {
             if (current.contains("✦ CRYSTAL FOUND") || previousMessage.contains("✦ CRYSTAL FOUND")) {
                 switch (current) {
                     case String s when s.contains("Sapphire Crystal") -> {
-                        IO.println("ncr sapphire crystal found");
                         sapphireSplit = NucleusRunnerClient.TIMER.formatted();
+                        recordSplit("Sapphire");
                         previousMessage = "";
                     }
                     case String s when s.contains("Topaz Crystal") -> {
-                        IO.println("ncr topaz crystal found");
                         topazSplit = NucleusRunnerClient.TIMER.formatted();
+                        recordSplit("Topaz");
                         previousMessage = "";
                     }
                     case String s when s.contains("Amethyst Crystal") -> {
-                        IO.println("ncr amethyst crystal found");
                         amethystSplit = NucleusRunnerClient.TIMER.formatted();
+                        recordSplit("Amethyst");
                         previousMessage = "";
                     }
                     case String s when s.contains("Jade Crystal") -> {
-                        IO.println("ncr jade crystal found");
                         jadeSplit = NucleusRunnerClient.TIMER.formatted();
+                        recordSplit("Jade");
                         previousMessage = "";
                     }
                     case String s when s.contains("Amber Crystal") -> {
-                        IO.println("ncr amber crystal found");
                         amberSplit = NucleusRunnerClient.TIMER.formatted();
+                        recordSplit("Amber");
                         previousMessage = "";
                     }
                     default -> {
@@ -72,39 +98,20 @@ public class SplitCrystals {
         return sapphireSplit;
     }
 
-    public static void setSapphireSplit(String sapphireSplit) {
-        SplitCrystals.sapphireSplit = sapphireSplit;
-    }
-
     public static String getJadeSplit() {
         return jadeSplit;
-    }
-
-    public static void setJadeSplit(String jadeSplit) {
-        SplitCrystals.jadeSplit = jadeSplit;
     }
 
     public static String getTopazSplit() {
         return topazSplit;
     }
 
-    public static void setTopazSplit(String topazSplit) {
-        SplitCrystals.topazSplit = topazSplit;
-    }
-
     public static String getAmberSplit() {
         return amberSplit;
-    }
-
-    public static void setAmberSplit(String amberSplit) {
-        SplitCrystals.amberSplit = amberSplit;
     }
 
     public static String getAmethystSplit() {
         return amethystSplit;
     }
 
-    public static void setAmethystSplit(String amethystSplit) {
-        SplitCrystals.amethystSplit = amethystSplit;
-    }
 }

@@ -36,10 +36,13 @@ public class RunTimer {
 
     public String formatted() {
         Duration d = elapsed();
-        long hours = d.toHours();
         int minutes = d.toMinutesPart();
         int seconds = d.toSecondsPart();
         int millis = d.toMillisPart();
-        return String.format("%02d:%02d:%02d.%03d", hours, minutes, seconds, millis);
+        return String.format("%02d:%02d.%03d",minutes, seconds, millis);
+    }
+
+    public boolean isRunning(){
+        return this.running;
     }
 }

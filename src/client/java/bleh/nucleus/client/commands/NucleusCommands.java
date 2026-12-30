@@ -15,11 +15,9 @@ public final class NucleusCommands {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             LiteralArgumentBuilder<FabricClientCommandSource> root =
                     ClientCommands.literal("ncr")
-                            .then(ReadTabCommand.build())
                             .then(RenderCommands.build())
                             .then(TimerCommands.build())
-                            .then(CrystalsCommands.build())
-                            .then(MockCommands.build());
+                            .then(DebugCommands.build());
 
 
             LiteralCommandNode<FabricClientCommandSource> ncrNode = dispatcher.register(root);

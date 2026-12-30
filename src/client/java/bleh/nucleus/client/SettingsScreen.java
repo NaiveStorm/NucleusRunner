@@ -1,30 +1,33 @@
 package bleh.nucleus.client;
 
 
+import bleh.nucleus.client.hudstuff.HudEditorScreen;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-public class CustomScreen extends Screen {
+public class SettingsScreen extends Screen {
     private final Screen parent;
-    public CustomScreen(Screen parent) {
+    public SettingsScreen(Screen parent) {
         super(Component.literal("Mod Config"));
         this.parent = parent;
     }
 
     @Override
     protected void init() {
-        Button buttonWidget = Button.builder(Component.literal("Hello World"), (btn) -> {
+        Button buttonWidget = Button.builder(Component.literal("Edit HUD"), (btn) -> {
             // When the button is clicked, we can display a toast to the screen.
-            this.minecraft.gui.toastManager().addToast(
-                    new SystemToast(SystemToast.SystemToastId.NARRATOR_TOGGLE, Component.nullToEmpty("Hello World!"), Component.nullToEmpty("This is a toast."))
-            );
+            Minecraft client = Minecraft.getInstance();
+            client.execute(() -> client.gui.setScreen(new HudEditorScreen()));
         }).bounds(40, 40, 120, 20).build();
         // x, y, width, height
         // It's recommended to use the fixed height of 20 to prevent rendering issues with the button
         // textures.
+
+
+
 
         // Register the button widget.
         this.addRenderableWidget(buttonWidget);

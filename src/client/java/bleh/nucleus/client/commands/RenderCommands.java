@@ -1,6 +1,6 @@
 package bleh.nucleus.client.commands;
 
-import bleh.nucleus.client.HudOverlay;
+import bleh.nucleus.client.hudstuff.HudOverlay;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -10,8 +10,8 @@ public class RenderCommands {
     private RenderCommands(){}
 
     public static LiteralArgumentBuilder<FabricClientCommandSource> build() {
-        return ClientCommands.literal("RenderSquare").executes(context -> {
-            HudOverlay.RenderSquareThing();
+        return ClientCommands.literal("splits").executes(context -> {
+            HudOverlay.SPLITS_WIDGET.enabled = !HudOverlay.SPLITS_WIDGET.enabled;
 
             return Command.SINGLE_SUCCESS;
         });

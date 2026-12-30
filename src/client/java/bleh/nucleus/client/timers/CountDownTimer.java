@@ -50,10 +50,9 @@ public class CountDownTimer {
 
     public String formatted() {
         Duration d = remaining();
-        long hours = d.toHours();
         int minutes = d.toMinutesPart();
         int seconds = d.toSecondsPart();
         int millis = d.toMillisPart();
-        return String.format("%02d:%02d:%02d.%03d", hours, minutes, seconds, millis);
+        return String.format("%01d:%02d.%03d", minutes, seconds, millis);
     }
 }

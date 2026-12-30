@@ -1,7 +1,9 @@
 package bleh.nucleus.client;
 
 
-import bleh.nucleus.client.reading.SplitCrystals;
+import bleh.nucleus.client.hudstuff.HudConfig;
+import bleh.nucleus.client.hudstuff.HudOverlay;
+import bleh.nucleus.client.reading.*;
 import bleh.nucleus.client.timers.CountDownTimer;
 import bleh.nucleus.client.timers.RunTimer;
 import net.fabricmc.api.ClientModInitializer;
@@ -16,7 +18,13 @@ public class NucleusRunnerClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		HudConfig.load();
 		NucleusCommands.register();
 		SplitCrystals.register();
+		BalTracker.register();
+		FinishRun.register();
+		HudOverlay.registerHudOverlay();
+		StartRun.register();
+		RngMeterTracker.register();
 	}
 }
