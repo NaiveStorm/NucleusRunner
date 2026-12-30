@@ -3,6 +3,7 @@ package bleh.nucleus.client.hudstuff;
 
 
 import bleh.nucleus.client.NucleusRunnerClient;
+import bleh.nucleus.client.reading.RngMeterTracker;
 import bleh.nucleus.client.reading.SplitCrystals;
 import bleh.nucleus.client.reading.FinishRun;
 import bleh.nucleus.client.reading.StartRun;
@@ -21,6 +22,9 @@ import java.util.Objects;
 
 
 public class HudOverlay{
+
+    public static boolean hudEnabled = true;
+
     public static final HudWidget SPLITS_WIDGET = new HudWidget("splits", 10, 10);
 
     private static final Identifier JADE_ICON = Identifier.fromNamespaceAndPath("nucleusrunner","textures/gui/jade_crystal.png");
@@ -42,7 +46,9 @@ public class HudOverlay{
         );
     }
     private static void extract(GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
-
+        if (!hudEnabled) {
+            return;
+        }
         Minecraft client = Minecraft.getInstance();
 
         SPLITS_WIDGET.clear();
@@ -71,7 +77,21 @@ public class HudOverlay{
         for (HudRow row : rows){
             SPLITS_WIDGET.addLine(row.icon,row.text,row.color);
         }
-        SPLITS_WIDGET.addLine("Previous: " + FinishRun.previousRun,ARGB.opaque(0xaaaaaa));
+        SPLITS_WIDGET.addLine("Previous: 00:00.000" + FinishRun.previousRun,ARGB.opaque(0xaaaaaa));
+
+        SPLITS_WIDGET.addLine("Runs: " + RngMeterTracker.data.runs);
+        long stored = RngMeterTracker.data.storedXp;
+        long required = RngMeterTracker.data.requiredXp;
+        String drop = RngMeterTracker.data.selectedDrop;
+
+        if (required > 0) {
+            double percent = (stored * 100.0) / required;
+            String line = String.format("RNG (%s): %,d / %,d (%.1f%%)", drop, stored, required, percent);
+            SPLITS_WIDGET.addLine(line, ARGB.opaque(0xFFAA00));
+        } else {
+            String line = String.format("RNG: %,d XP", stored);
+            SPLITS_WIDGET.addLine(line, ARGB.opaque(0xAAAAAA));
+        }
 
         SPLITS_WIDGET.render(graphics, client);
     }

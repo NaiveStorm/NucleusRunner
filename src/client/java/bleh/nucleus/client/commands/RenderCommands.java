@@ -11,7 +11,7 @@ public class RenderCommands {
 
     public static LiteralArgumentBuilder<FabricClientCommandSource> build() {
         return ClientCommands.literal("splits").executes(context -> {
-            HudOverlay.SPLITS_WIDGET.enabled = !HudOverlay.SPLITS_WIDGET.enabled;
+            HudOverlay.SPLITS_WIDGET.setEnabled(!HudOverlay.SPLITS_WIDGET.isEnabled());
 
             return Command.SINGLE_SUCCESS;
         });

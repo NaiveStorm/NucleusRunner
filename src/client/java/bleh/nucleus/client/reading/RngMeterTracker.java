@@ -22,8 +22,10 @@ public final class RngMeterTracker {
     private static final Path CONFIG_PATH =
             FabricLoader.getInstance().getConfigDir().resolve("nucleusrunner_rng.json");
 
-    // Matches lines like "12,000 / 1,000,000" or "Stored XP: 12,000/1,000,000"
-    private static final Pattern XP_PATTERN = Pattern.compile("([\\d,]+)\\s*/\\s*([\\d,]+)");
+    private static final Pattern STORED_XP_PATTERN =
+            Pattern.compile("Stored Nucleus XP:\\s*([\\d,]+)");
+    private static final Pattern XP_PATTERN =
+            Pattern.compile("Nucleus XP:\\s*([\\d,]+)\\s*/\\s*([\\d,]+)");
 
     public static class RngData {
         public long storedXp = 0;
@@ -36,6 +38,8 @@ public final class RngMeterTracker {
     private static boolean syncedThisOpen = false;
 
     private RngMeterTracker() {}
+
+    private static AbstractContainerScreen<?> lastScreen = null;
 
     public static void register() {
         load();
@@ -52,9 +56,13 @@ public final class RngMeterTracker {
             }
 
             String title = container.getTitle().getString().replaceAll("§.", "").trim();
+
+
+
             if (!title.toLowerCase().contains("crystal nucleus")) {
                 return;
             }
+
 
             if (scanContainer(container)) {
                 syncedThisOpen = true;
@@ -67,10 +75,30 @@ public final class RngMeterTracker {
     }
 
     private static boolean scanContainer(AbstractContainerScreen<?> container) {
-        boolean updated = false;
+        ItemStack slot4 = container.getMenu().getSlot(4).getItem();
+        ItemLore lore4 = slot4.get(DataComponents.LORE);
+        if (slot4.isEmpty() || lore4 == null || lore4.lines().isEmpty()) {
+            return false; // Items haven't finished loading yet; try again next tick
+        }
 
-        for (Slot slot : container.getMenu().slots) {
-            ItemStack stack = slot.getItem();
+        // 1. Always read Stored Nucleus XP from Slot 4 (works even with no drop selected)
+        Long storedFromSlot4 = null;
+        for (Component line : lore4.lines()) {
+            String clean = line.getString().replaceAll("§.", "").trim();
+            Matcher m = STORED_XP_PATTERN.matcher(clean);
+            if (m.find()) {
+                storedFromSlot4 = Long.parseLong(m.group(1).replace(",", ""));
+                break;
+            }
+        }
+
+        // 2. Scan the drop slots (10 to 34) to find a selected drop, if any
+        String foundDrop = "None";
+        Long foundStored = storedFromSlot4;
+        long foundRequired = 0;
+
+        for (int index = 10; index <= 34; index++) {
+            ItemStack stack = container.getMenu().getSlot(index).getItem();
             if (stack.isEmpty()) {
                 continue;
             }
@@ -80,40 +108,46 @@ public final class RngMeterTracker {
                 continue;
             }
 
-            String itemName = stack.getHoverName().getString().replaceAll("§.", "").trim();
             boolean isSelected = false;
-            Long foundStored = null;
-            Long foundRequired = null;
+            Long slotStored = null;
+            Long slotRequired = null;
 
             for (Component line : lore.lines()) {
                 String clean = line.getString().replaceAll("§.", "").trim();
+                String lower = clean.toLowerCase();
 
-                // Detect the currently selected drop item
-                if (clean.equalsIgnoreCase("SELECTED")) {
+                if (lower.equals("selected") || lower.contains("click to deselect")) {
                     isSelected = true;
                 }
 
-                // Parse "stored / required" XP numbers
                 Matcher matcher = XP_PATTERN.matcher(clean);
                 if (matcher.find()) {
-                    try {
-                        foundStored = Long.parseLong(matcher.group(1).replace(",", ""));
-                        foundRequired = Long.parseLong(matcher.group(2).replace(",", ""));
-                    } catch (NumberFormatException ignored) {
-                    }
+                    slotStored = Long.parseLong(matcher.group(1).replace(",", ""));
+                    slotRequired = Long.parseLong(matcher.group(2).replace(",", ""));
                 }
             }
 
-            if (isSelected && foundStored != null && foundRequired != null) {
-                data.selectedDrop = itemName;
-                data.storedXp = foundStored;
-                data.requiredXp = foundRequired;
-                updated = true;
+            if (isSelected && slotRequired != null) {
+                foundDrop = stack.getHoverName().getString().replaceAll("§.", "").trim();
+                foundStored = (slotStored != null) ? slotStored : storedFromSlot4;
+                foundRequired = slotRequired;
                 break;
             }
         }
 
-        return updated;
+        if (foundStored == null) {
+            return false;
+        }
+
+        data.selectedDrop = foundDrop;
+        data.storedXp = foundStored;
+        data.requiredXp = foundRequired;
+        save();
+
+        IO.println("[NucleusRunner] Synced RNG Meter: " + data.storedXp
+                + (data.requiredXp > 0 ? " / " + data.requiredXp : "")
+                + " (" + data.selectedDrop + ")");
+        return true;
     }
 
     public static void addRun(long xpGain) {

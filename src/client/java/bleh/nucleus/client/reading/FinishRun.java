@@ -6,7 +6,7 @@ import net.minecraft.network.chat.Component;
 
 public class FinishRun {
     private FinishRun() {}
-    private static double daemonShardMult;
+    private static double daemonShardMult = 1.0;
 
     public static String previousRun = "";
 

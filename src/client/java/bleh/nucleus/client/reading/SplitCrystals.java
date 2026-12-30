@@ -14,11 +14,11 @@ public class SplitCrystals {
 
     private static String previousMessage = "";
 
-    private static String sapphireSplit = "";
-    private static String jadeSplit = "";
-    private static String topazSplit = "";
-    private static String amberSplit = "";
-    private static String amethystSplit = "";
+    private static String sapphireSplit = "--:--.---";
+    private static String jadeSplit = "--:--.---";
+    private static String topazSplit = "--:--.---";
+    private static String amberSplit = "--:--.---";
+    private static String amethystSplit = "--:--.---";
 
 
     private static final List<String> SPLIT_ORDER = new ArrayList<>();
@@ -37,17 +37,21 @@ public class SplitCrystals {
     public static void reset() {
         previousMessage = "";
         SPLIT_ORDER.clear();
-        sapphireSplit = "";
-        jadeSplit = "";
-        topazSplit = "";
-        amberSplit = "";
-        amethystSplit = "";
+        sapphireSplit = "--:--.---";
+        jadeSplit = "--:--.---";
+        topazSplit = "--:--.---";
+        amberSplit = "--:--.---";
+        amethystSplit = "--:--.---";
     }
 
     public static void register(){
 
         ClientReceiveMessageEvents.GAME.register((Component message,boolean overlay) -> {
             if (overlay){
+                return;
+            }
+
+            if (!StartRun.isReady()){
                 return;
             }
             String current = message.getString().replaceAll("§.", "").trim();

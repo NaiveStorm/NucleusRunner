@@ -13,7 +13,7 @@ public class HudWidget {
     public final String name;
     public int x;
     public int y;
-    public boolean enabled = true;
+    private boolean enabled = true;
     public boolean drawBackground = true;
 
     // Auto-updated every time render() runs (useful for drag-and-drop later)
@@ -122,5 +122,12 @@ public class HudWidget {
             drawY += rowHeight;
         }
         matrices.popMatrix();
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+    public void setEnabled(boolean state){
+        enabled = state;
     }
 }
