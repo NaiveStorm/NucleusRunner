@@ -2,6 +2,7 @@ package bleh.nucleus.client;
 
 import bleh.nucleus.client.hudstuff.HudEditorScreen;
 import bleh.nucleus.client.hudstuff.HudOverlay;
+import bleh.nucleus.client.reading.BalTracker;
 import bleh.nucleus.client.reading.FinishRun;
 import bleh.nucleus.client.reading.RngMeterTracker;
 import bleh.nucleus.client.reading.StartRun;
@@ -46,6 +47,8 @@ public class SettingsScreen extends Screen {
             ModConfig.data.daemonShardMult = rounded;
             ModConfig.save();
         });
+
+        panel.addToggle("Warn bal respawn",true,value -> BalTracker.setWarningEnabled(!BalTracker.getWarningEnabled()));
     }
 
     @Override

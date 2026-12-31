@@ -37,11 +37,11 @@ public class SplitCrystals {
     public static void reset() {
         previousMessage = "";
         SPLIT_ORDER.clear();
-        sapphireSplit = "--:--.---";
-        jadeSplit = "--:--.---";
-        topazSplit = "--:--.---";
-        amberSplit = "--:--.---";
-        amethystSplit = "--:--.---";
+        sapphireSplit = "00:00.000";
+        jadeSplit = "00:00.000";
+        topazSplit = "00:00.000";
+        amberSplit = "00:00.000";
+        amethystSplit = "00:00.000";
     }
 
     public static void register(){

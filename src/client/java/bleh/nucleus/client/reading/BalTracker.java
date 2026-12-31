@@ -18,6 +18,7 @@ public final class  BalTracker {
     private static int maxSeenSize = 0;
     private static int shrinkTicks = 0;
     private static boolean deathTriggered = false;
+    private static boolean warningEnabled = true;
 
     private static final double SEARCH_RADIUS = 40.0;
     private static final int MIN_BAL_SIZE = 10;
@@ -31,8 +32,9 @@ public final class  BalTracker {
                 reset();
                 return;
             }
-            balRespawning();
-
+            if (warningEnabled){
+                balRespawning();
+            }
             if (trackedBal == null || trackedBal.isRemoved()) {
                 AABB box = client.player.getBoundingBox().inflate(SEARCH_RADIUS);
                 List<MagmaCube> cubes = client.level.getEntitiesOfClass(
@@ -124,5 +126,13 @@ public final class  BalTracker {
         } else {
             balAlerted = false;
         }
+    }
+
+    public static boolean getWarningEnabled(){
+        return warningEnabled;
+    }
+
+    public static void setWarningEnabled(boolean state){
+        warningEnabled = state;
     }
 }

@@ -19,6 +19,8 @@ public class StartRun {
             if (client.player == null || client.level == null || client.getConnection() == null) {
                 wasInNucleus = false;
                 HudOverlay.SPLITS_WIDGET.setEnabled(false);
+                setReady(false);
+                NucleusRunnerClient.TIMER.reset();
                 return;
             }
 
