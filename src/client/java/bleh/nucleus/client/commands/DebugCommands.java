@@ -12,13 +12,10 @@ public class DebugCommands {
     private DebugCommands(){}
 
     public static LiteralArgumentBuilder<FabricClientCommandSource> build() {
-        return ClientCommands.literal("balrespawning").executes(context -> {
+        return ClientCommands.literal("settings").executes(context -> {
             BalTracker.balRespawning();
 
             return Command.SINGLE_SUCCESS;
-        }).then(ClientCommands.literal("hollowscheck").executes(context -> {
-            IO.println(StartRun.isInHollows());
-            return Command.SINGLE_SUCCESS;
-        }));
+        });
     }
 }
