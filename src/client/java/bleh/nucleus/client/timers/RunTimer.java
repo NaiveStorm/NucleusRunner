@@ -34,6 +34,11 @@ public class RunTimer {
         return Duration.ofNanos(total);
     }
 
+    public long milis(){
+        Duration d = elapsed();
+        return elapsed().toMillis();
+    }
+
     public String formatted() {
         Duration d = elapsed();
         int minutes = d.toMinutesPart();
