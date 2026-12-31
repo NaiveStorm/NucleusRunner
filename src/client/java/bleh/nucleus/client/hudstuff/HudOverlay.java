@@ -77,7 +77,7 @@ public class HudOverlay{
         for (HudRow row : rows){
             SPLITS_WIDGET.addLine(row.icon,row.text,row.color);
         }
-        SPLITS_WIDGET.addLine("Previous: 00:00.000" + FinishRun.previousRun,ARGB.opaque(0xaaaaaa));
+        SPLITS_WIDGET.addLine("Previous: " + FinishRun.previousRun,ARGB.opaque(0xaaaaaa));
 
         SPLITS_WIDGET.addLine("Runs: " + RngMeterTracker.data.runs);
         long stored = RngMeterTracker.data.storedXp;

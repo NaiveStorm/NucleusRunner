@@ -8,7 +8,7 @@ public class FinishRun {
     private FinishRun() {}
     private static double daemonShardMult = 1.0;
 
-    public static String previousRun = "";
+    public static String previousRun = "00:00.000";
 
     public static void register(){
 

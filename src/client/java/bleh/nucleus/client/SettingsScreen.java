@@ -2,6 +2,7 @@ package bleh.nucleus.client;
 
 import bleh.nucleus.client.hudstuff.HudEditorScreen;
 import bleh.nucleus.client.hudstuff.HudOverlay;
+import bleh.nucleus.client.reading.FinishRun;
 import bleh.nucleus.client.reading.RngMeterTracker;
 import bleh.nucleus.client.reading.StartRun;
 import net.minecraft.client.Minecraft;
@@ -37,6 +38,8 @@ public class SettingsScreen extends Screen {
             RngMeterTracker.data.runs = value;
             RngMeterTracker.save();
         });
+
+        panel.addNumberBox("Daemon Shard 1.0-1.1",1,value -> FinishRun.setDaemonShardMult(value));
     }
 
     @Override

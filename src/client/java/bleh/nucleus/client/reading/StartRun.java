@@ -1,42 +1,68 @@
 package bleh.nucleus.client.reading;
 
-import bleh.nucleus.NucleusRunner;
 import bleh.nucleus.client.NucleusRunnerClient;
 import bleh.nucleus.client.hudstuff.HudOverlay;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.network.chat.Component;
+
+import java.util.List;
 
 public class StartRun {
     private static boolean ready = false;
     private static boolean forceRender = false;
-
+    private static boolean wasInNucleus = false;
 
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (!isInHollows() && !forceRender){
+            if (client.player == null || client.level == null || client.getConnection() == null) {
+                wasInNucleus = false;
                 HudOverlay.SPLITS_WIDGET.setEnabled(false);
                 return;
             }
 
-            HudOverlay.SPLITS_WIDGET.setEnabled(true);
-            if (!isInNucleus() && !NucleusRunnerClient.TIMER.isRunning() && ready){
+            List<String> sidebar = ReadScoreboard.getSidebarLines();
+            boolean inHollows = isInHollows(client);
+            boolean inNucleus = containsLine(sidebar, "Crystal Nucleus");
+
+            HudOverlay.SPLITS_WIDGET.setEnabled(inHollows || forceRender);
+
+            if (inHollows && wasInNucleus && !inNucleus && !NucleusRunnerClient.TIMER.isRunning() && ready) {
                 NucleusRunnerClient.TIMER.reset();
                 NucleusRunnerClient.TIMER.start();
             }
+
+            wasInNucleus = inNucleus;
         });
     }
 
-    public static boolean isInNucleus(){
-        for (String line : ReadScoreboard.getSidebarLines()){
-            if (line.contains("Crystal Nucleus")){
+    public static boolean isInHollows() {
+        Minecraft client = Minecraft.getInstance();
+        return client.getConnection() != null && isInHollows(client);
+    }
+
+    private static boolean isInHollows(Minecraft client) {
+        for (PlayerInfo info : client.getConnection().getListedOnlinePlayers()) {
+            Component displayName = info.getTabListDisplayName();
+            if (displayName == null) {
+                continue;
+            }
+            String clean = displayName.getString().replaceAll("§.", "").trim();
+            if (clean.contains("Area: Crystal Hollows")) {
                 return true;
             }
         }
         return false;
     }
 
-    public static boolean isInHollows(){
-        for (String line : ReadScoreboard.getSidebarLines()){
-            if(line.contains("Crystall Hollows")){
+    public static boolean isInNucleus() {
+        return containsLine(ReadScoreboard.getSidebarLines(), "Crystal Nucleus");
+    }
+
+    private static boolean containsLine(List<String> lines, String target) {
+        for (String line : lines) {
+            if (line.contains(target)) {
                 return true;
             }
         }

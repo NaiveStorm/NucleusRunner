@@ -2,6 +2,7 @@ package bleh.nucleus.client.commands;
 
 import bleh.nucleus.client.hudstuff.HudOverlay;
 import bleh.nucleus.client.reading.BalTracker;
+import bleh.nucleus.client.reading.StartRun;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -15,6 +16,9 @@ public class DebugCommands {
             BalTracker.balRespawning();
 
             return Command.SINGLE_SUCCESS;
-        });
+        }).then(ClientCommands.literal("hollowscheck").executes(context -> {
+            IO.println(StartRun.isInHollows());
+            return Command.SINGLE_SUCCESS;
+        }));
     }
 }
