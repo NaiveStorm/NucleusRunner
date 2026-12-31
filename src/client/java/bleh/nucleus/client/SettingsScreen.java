@@ -39,7 +39,13 @@ public class SettingsScreen extends Screen {
             RngMeterTracker.save();
         });
 
-        panel.addNumberBox("Daemon Shard 1.0-1.1",1,value -> FinishRun.setDaemonShardMult(value));
+        panel.addSlider("Daemon Shard Mult", 1.0, 1.10, ModConfig.data.daemonShardMult, value -> {
+            // Round to 2 decimal places so it stays clean (1.00, 1.01, ..., 1.10)
+            double rounded = Math.round(value * 100.0) / 100.0;
+            FinishRun.setDaemonShardMult(rounded);
+            ModConfig.data.daemonShardMult = rounded;
+            ModConfig.save();
+        });
     }
 
     @Override

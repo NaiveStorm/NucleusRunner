@@ -93,6 +93,8 @@ public class HudOverlay{
             SPLITS_WIDGET.addLine(line, ARGB.opaque(0xAAAAAA));
         }
 
+        SPLITS_WIDGET.addLine("PB:",ARGB.opaque(0x00FF00));
+
         SPLITS_WIDGET.render(graphics, client);
     }
 }
