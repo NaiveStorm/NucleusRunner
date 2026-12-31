@@ -19,6 +19,7 @@ public class NucleusRunnerClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		HudConfig.load();
+		ModConfig.load();
 		NucleusCommands.register();
 		SplitCrystals.register();
 		BalTracker.register();
