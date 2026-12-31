@@ -33,7 +33,10 @@ public class SettingsScreen extends Screen {
             HudOverlay.hudEnabled = value;
         });
 
-        panel.addToggle("Force HUD outside hollows",false,value -> ModConfig.data.forceRenderOutsideHollows = value);
+        panel.addToggle("Force HUD outside hollows",ModConfig.data.forceRenderOutsideHollows,value -> {
+            ModConfig.data.forceRenderOutsideHollows = value;
+            ModConfig.save();
+        });
 
         panel.addNumberBox("Nucleus Runs", RngMeterTracker.data.runs, value -> {
             RngMeterTracker.data.runs = value;
@@ -48,7 +51,10 @@ public class SettingsScreen extends Screen {
             ModConfig.save();
         });
 
-        panel.addToggle("Warn bal respawn",true,value -> ModConfig.data.balWarningEnabled = value);
+        panel.addToggle("Warn bal respawn",ModConfig.data.balWarningEnabled,value -> {
+            ModConfig.data.balWarningEnabled = value;
+            ModConfig.save();
+        });
     }
 
     @Override

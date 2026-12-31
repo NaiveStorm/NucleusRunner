@@ -12,7 +12,6 @@ import java.util.List;
 
 public class StartRun {
     private static boolean ready = false;
-    private static boolean forceRender = ModConfig.data.forceRenderOutsideHollows;
     private static boolean wasInNucleus = false;
 
     public static void register() {
@@ -22,6 +21,8 @@ public class StartRun {
                 HudOverlay.SPLITS_WIDGET.setEnabled(false);
                 setReady(false);
                 NucleusRunnerClient.TIMER.reset();
+                NucleusRunnerClient.BALTIMER.stop();
+                NucleusRunnerClient.BALTIMER.reset();
                 return;
             }
 
@@ -29,7 +30,7 @@ public class StartRun {
             boolean inHollows = isInHollows(client);
             boolean inNucleus = containsLine(sidebar, "Crystal Nucleus");
 
-            HudOverlay.SPLITS_WIDGET.setEnabled(inHollows || forceRender);
+            HudOverlay.SPLITS_WIDGET.setEnabled(inHollows || ModConfig.data.forceRenderOutsideHollows);
 
             if (inHollows && wasInNucleus && !inNucleus && !NucleusRunnerClient.TIMER.isRunning() && ready) {
                 NucleusRunnerClient.TIMER.reset();
@@ -78,13 +79,5 @@ public class StartRun {
 
     public static void setReady(boolean readyParam) {
         ready = readyParam;
-    }
-
-    public static boolean getForceRender() {
-        return forceRender;
-    }
-
-    public static void setForceRender(boolean force) {
-        forceRender = force;
     }
 }

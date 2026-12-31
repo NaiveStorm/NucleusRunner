@@ -19,7 +19,6 @@ public final class  BalTracker {
     private static int maxSeenSize = 0;
     private static int shrinkTicks = 0;
     private static boolean deathTriggered = false;
-    private static boolean warningEnabled = true;
 
     private static final double SEARCH_RADIUS = 40.0;
     private static final int MIN_BAL_SIZE = 10;
@@ -33,7 +32,7 @@ public final class  BalTracker {
                 reset();
                 return;
             }
-            if (warningEnabled){
+            if (ModConfig.data.balWarningEnabled){
                 balRespawning();
             }
             if (trackedBal == null || trackedBal.isRemoved()) {
@@ -95,6 +94,7 @@ public final class  BalTracker {
         maxSeenSize = 0;
         shrinkTicks = 0;
         deathTriggered = false;
+        balAlerted = false;
     }
 
     public static void showTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
@@ -113,7 +113,7 @@ public final class  BalTracker {
         );
     }
 
-    private static boolean balAlerted = ModConfig.data.balWarningEnabled;
+    private static boolean balAlerted = false;
 
     public static void balRespawning() {
         String time = NucleusRunnerClient.BALTIMER.formatted();

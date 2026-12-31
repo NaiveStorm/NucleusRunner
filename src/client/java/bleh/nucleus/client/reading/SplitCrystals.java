@@ -14,11 +14,11 @@ public class SplitCrystals {
 
     private static String previousMessage = "";
 
-    private static String sapphireSplit = "--:--.---";
-    private static String jadeSplit = "--:--.---";
-    private static String topazSplit = "--:--.---";
-    private static String amberSplit = "--:--.---";
-    private static String amethystSplit = "--:--.---";
+    private static String sapphireSplit = "00:00.000";
+    private static String jadeSplit = "00:00.000";
+    private static String topazSplit = "00:00.000";
+    private static String amberSplit = "00:00.000";
+    private static String amethystSplit = "00:00.000";
 
 
     private static final List<String> SPLIT_ORDER = new ArrayList<>();
