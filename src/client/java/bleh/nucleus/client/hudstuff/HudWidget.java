@@ -16,13 +16,20 @@ public class HudWidget {
     private boolean enabled = true;
     public boolean drawBackground = true;
 
-    // Auto-updated every time render() runs (useful for drag-and-drop later)
+
     public int width = 0;
     public int height = 0;
+    public float scale = 1.0F;
+
+    private record Line(
+            String text,
+            String rightText,
+            int color,
+            int rightColor,
+            Identifier icon
+    ) {}
 
     private final List<Line> lines = new ArrayList<>();
-
-    private record Line(Identifier icon, String text, int color) {}
 
     public HudWidget(String name, int x, int y) {
         this.name = name;
@@ -30,8 +37,6 @@ public class HudWidget {
         this.y = y;
 
     }
-
-    public float scale = 1.0F;
 
     public int getScaledWidth() {
         return Math.round(width * scale);
@@ -53,17 +58,27 @@ public class HudWidget {
 
     // Add a plain white line
     public void addLine(String text) {
-        lines.add(new Line(null, text, ARGB.opaque(0xFFFFFF)));
+        addLine(text, 0xFFFFFFFF, null);
     }
 
-    // Add a colored line
     public void addLine(String text, int color) {
-        lines.add(new Line(null, text, color));
+        addLine(text, color, null);
     }
 
-    // Add a line with an icon next to it
-    public void addLine(Identifier icon, String text, int color) {
-        lines.add(new Line(icon, text, color));
+    public void addLine(String text, int color, Identifier icon) {
+        lines.add(new Line(text, "", color, color, icon));
+    }
+
+    public void addSplitLine(String left, String right) {
+        addSplitLine(left, right, 0xFFFFFFFF, 0xFFFFFFFF, null);
+    }
+
+    public void addSplitLine(String left, String right, int rightColor) {
+        addSplitLine(left, right, 0xFFFFFFFF, rightColor, null);
+    }
+
+    public void addSplitLine(String left, String right, int leftColor, int rightColor, Identifier icon) {
+        lines.add(new Line(left, right, leftColor, rightColor, icon));
     }
 
     public void render(GuiGraphicsExtractor graphics, Minecraft client) {
@@ -73,20 +88,33 @@ public class HudWidget {
 
         int iconSize = 10;
         int iconGap = 4;
+        int columnGap = 12; // minimum space between left label and right value
         int rowHeight = Math.max(client.font.lineHeight, iconSize) + 2;
         int padding = 4;
 
-        // 1. Measure how wide and tall the widget needs to be
-        int maxWidth = 0;
+        // 1. Measure single-column lines and left/right columns separately
+        int maxSingleWidth = 0;
+        int maxLeftWidth = 0;
+        int maxRightWidth = 0;
+
         for (Line line : lines) {
-            int lineWidth = client.font.width(line.text());
+            int leftWidth = client.font.width(line.text());
             if (line.icon() != null) {
-                lineWidth += iconSize + iconGap;
+                leftWidth += iconSize + iconGap;
             }
-            maxWidth = Math.max(maxWidth, lineWidth);
+
+            if (line.rightText().isEmpty()) {
+                maxSingleWidth = Math.max(maxSingleWidth, leftWidth);
+            } else {
+                maxLeftWidth = Math.max(maxLeftWidth, leftWidth);
+                maxRightWidth = Math.max(maxRightWidth, client.font.width(line.rightText()));
+            }
         }
 
-        this.width = maxWidth + padding * 2;
+        int splitTotalWidth = maxLeftWidth + (maxRightWidth > 0 ? columnGap + maxRightWidth : 0);
+        int contentWidth = Math.max(maxSingleWidth, splitTotalWidth);
+
+        this.width = contentWidth + padding * 2;
         this.height = lines.size() * rowHeight + padding * 2;
 
         var matrices = graphics.pose();
@@ -96,11 +124,13 @@ public class HudWidget {
 
         // 2. Draw the background box (optional)
         if (drawBackground) {
-            graphics.fill(0, 0,width,height, ARGB.color(140, 0, 0, 0));
+            graphics.fill(0, 0, this.width, this.height, ARGB.color(140, 0, 0, 0));
         }
 
-        // 3. Draw every line automatically stacked below the previous one
+        // 3. Draw every line with left text anchored to padding and right text anchored to the right edge
         int drawY = padding;
+        int rightEdge = padding + contentWidth;
+
         for (Line line : lines) {
             int drawX = padding;
 
@@ -113,14 +143,20 @@ public class HudWidget {
                         iconSize, iconSize,
                         iconSize, iconSize
                 );
-                drawX += rowHeight;
+                drawX += iconSize + iconGap; // matches the width measurement above
             }
 
             int textY = drawY + (iconSize - client.font.lineHeight) / 2;
             graphics.text(client.font, line.text(), drawX, textY, line.color(), true);
 
+            if (!line.rightText().isEmpty()) {
+                int rightX = rightEdge - client.font.width(line.rightText());
+                graphics.text(client.font, line.rightText(), rightX, textY, line.rightColor(), true);
+            }
+
             drawY += rowHeight;
         }
+
         matrices.popMatrix();
     }
 

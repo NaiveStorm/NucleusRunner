@@ -29,15 +29,23 @@ public class FinishRun {
 
                 long runMs = NucleusRunnerClient.TIMER.milis();
                 String formatted = NucleusRunnerClient.TIMER.formatted();
+
+                ModConfig.data.lastRunMs = runMs;
                 previousRun = formatted;
 
                 // Check and save Personal Best
+                if (ModConfig.data.bestRunMs >= 0) {
+                    ModConfig.data.lastDeltaMs = runMs - ModConfig.data.bestRunMs;
+                    ModConfig.data.hasLastDelta = true;
+                } else {
+                    ModConfig.data.hasLastDelta = false;
+                }
+
                 if (ModConfig.data.bestRunMs < 0 || runMs < ModConfig.data.bestRunMs) {
                     ModConfig.data.bestRunMs = runMs;
                     ModConfig.data.bestRunFormatted = formatted;
-                    ModConfig.save();
-                    IO.println("[NucleusRunner] New PB! " + formatted);
                 }
+                ModConfig.save();
 
                 // Apply Daemon Shard multiplier to RNG Meter XP
                 long xpGain = Math.round(1000 * daemonShardMult);

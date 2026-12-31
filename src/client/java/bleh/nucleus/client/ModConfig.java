@@ -20,6 +20,9 @@ public final class ModConfig {
         public double daemonShardMult = 1.0;
         public long bestRunMs = -1;
         public String bestRunFormatted = "None";
+        public long lastRunMs = -1;
+        public long lastDeltaMs = 0;
+        public boolean hasLastDelta = false;
     }
 
     public static Data data = new Data();
