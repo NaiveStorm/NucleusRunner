@@ -1,5 +1,6 @@
 package bleh.nucleus.client.reading;
 
+import bleh.nucleus.client.ModConfig;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -20,8 +21,7 @@ import java.util.regex.Pattern;
 public final class RngMeterTracker {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path CONFIG_PATH =
-            FabricLoader.getInstance().getConfigDir().resolve("nucleusrunner_rng.json");
-
+            ModConfig.CONFIG_DIR.resolve("rng.json");
     private static final Pattern STORED_XP_PATTERN =
             Pattern.compile("Stored Nucleus XP:\\s*([\\d,]+)");
     private static final Pattern XP_PATTERN =
