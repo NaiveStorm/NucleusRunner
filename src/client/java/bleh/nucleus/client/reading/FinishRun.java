@@ -27,7 +27,7 @@ public class FinishRun {
             if (current.contains("CRYSTAL NUCLEUS LOOT BUNDLE")) {
                 NucleusRunnerClient.TIMER.stop();
 
-                long runMs = NucleusRunnerClient.TIMER.elapsed().toMillis(); // swap for your timer's ms getter
+                long runMs = NucleusRunnerClient.TIMER.milis();
                 String formatted = NucleusRunnerClient.TIMER.formatted();
                 previousRun = formatted;
 
