@@ -32,6 +32,8 @@ public final class  BalTracker {
                 return;
             }
 
+            balRespawning();
+
             if (trackedBal == null || trackedBal.isRemoved()) {
                 AABB box = client.player.getBoundingBox().inflate(SEARCH_RADIUS);
                 List<MagmaCube> cubes = client.level.getEntitiesOfClass(
