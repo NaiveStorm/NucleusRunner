@@ -1,5 +1,6 @@
 package bleh.nucleus.client.reading;
 
+import bleh.nucleus.client.ModConfig;
 import bleh.nucleus.client.NucleusRunnerClient;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.ChatFormatting;
@@ -112,7 +113,7 @@ public final class  BalTracker {
         );
     }
 
-    private static boolean balAlerted = false;
+    private static boolean balAlerted = ModConfig.data.balWarningEnabled;
 
     public static void balRespawning() {
         String time = NucleusRunnerClient.BALTIMER.formatted();
@@ -126,13 +127,5 @@ public final class  BalTracker {
         } else {
             balAlerted = false;
         }
-    }
-
-    public static boolean getWarningEnabled(){
-        return warningEnabled;
-    }
-
-    public static void setWarningEnabled(boolean state){
-        warningEnabled = state;
     }
 }

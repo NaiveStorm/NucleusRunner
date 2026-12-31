@@ -23,7 +23,10 @@ public final class ModConfig {
         public long lastRunMs = -1;
         public long lastDeltaMs = 0;
         public boolean hasLastDelta = false;
+        public boolean balWarningEnabled = true;
+        public boolean forceRenderOutsideHollows = false;
     }
+
 
     public static Data data = new Data();
 

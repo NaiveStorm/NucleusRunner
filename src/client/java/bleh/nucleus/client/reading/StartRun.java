@@ -1,5 +1,6 @@
 package bleh.nucleus.client.reading;
 
+import bleh.nucleus.client.ModConfig;
 import bleh.nucleus.client.NucleusRunnerClient;
 import bleh.nucleus.client.hudstuff.HudOverlay;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -11,7 +12,7 @@ import java.util.List;
 
 public class StartRun {
     private static boolean ready = false;
-    private static boolean forceRender = false;
+    private static boolean forceRender = ModConfig.data.forceRenderOutsideHollows;
     private static boolean wasInNucleus = false;
 
     public static void register() {
