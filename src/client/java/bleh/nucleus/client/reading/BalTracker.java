@@ -31,7 +31,6 @@ public final class  BalTracker {
                 reset();
                 return;
             }
-
             balRespawning();
 
             if (trackedBal == null || trackedBal.isRemoved()) {
@@ -111,12 +110,19 @@ public final class  BalTracker {
         );
     }
 
-    public static void balRespawning(){
-        showTitle("BAL RESPAWNING","",0,40,4);
-        playDingSound(0);
-        if (NucleusRunnerClient.BALTIMER.formatted().contains("0:10")){
-            showTitle("BAL RESPAWNING","",0,40,4);
-            playDingSound(0);
+    private static boolean balAlerted = false;
+
+    public static void balRespawning() {
+        String time = NucleusRunnerClient.BALTIMER.formatted();
+
+        if (time.contains("0:10")) {
+            if (!balAlerted) {
+                balAlerted = true;
+                showTitle("BAL RESPAWNING", "10 seconds", 0, 40, 4);
+                playDingSound(1.0F);
+            }
+        } else {
+            balAlerted = false;
         }
     }
 }
