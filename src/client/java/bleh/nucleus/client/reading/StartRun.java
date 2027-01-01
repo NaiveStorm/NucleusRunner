@@ -34,6 +34,7 @@ public class StartRun {
 
             if (inHollows && wasInNucleus && !inNucleus && !NucleusRunnerClient.TIMER.isRunning() && ready) {
                 NucleusRunnerClient.TIMER.reset();
+                SplitCrystals.reset();
                 NucleusRunnerClient.TIMER.start();
             }
 
